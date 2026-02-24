@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketROI - Marketing ROI Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">MarketROI</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Measure Your Marketing Success</h1>
+                <p>Calculate your marketing ROI and optimize your brand's performance</p>
+                <a href="#calculator" class="cta-button">Start Calculating</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Calculate Your Marketing ROI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Data-Driven Decisions</h3>
+                    <p>Make informed decisions based on actual marketing performance metrics</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Budget Optimization</h3>
+                    <p>Allocate your marketing budget more effectively across channels</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Growth Tracking</h3>
+                    <p>Monitor and track your marketing investments over time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Campaign Analysis</h3>
+                    <p>Analyze individual campaign performance and ROI metrics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <h2>ROI Calculator</h2>
+            <div class="calculator-wrapper">
+                <div class="calculator-form">
+                    <h3>Marketing Channel Analysis</h3>
+                    
+                    <div class="form-group">
+                        <label for="channelName">Campaign/Channel Name</label>
+                        <input type="text" id="channelName" placeholder="e.g., Social Media Campaign">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marketingSpend">Marketing Spend ($)</label>
+                        <input type="number" id="marketingSpend" placeholder="Total spent on this campaign" min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="revenue">Revenue Generated ($)</label>
+                        <input type="number" id="revenue" placeholder="Total revenue from this campaign" min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeframe">Timeframe (Months)</label>
+                        <input type="number" id="timeframe" placeholder="Campaign duration" min="1" step="1" value="3">
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculateROI()">Calculate ROI</button>
+                </div>
+
+                <div class="calculator-results">
+                    <h3>Results</h3>
+                    <div class="results-grid">
+                        <div class="result-box">
+                            <p class="result-label">ROI (%)</p>
+                            <p class="result-value" id="roiPercent">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Net Profit</p>
+                            <p class="result-value" id="netProfit">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Cost Per Dollar</p>
+                            <p class="result-value" id="costPerDollar">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Monthly Avg. Profit</p>
+                            <p class="result-value" id="monthlyProfit">—</p>
+                        </div>
+                    </div>
+                    <div id="resultsSummary" class="results-summary" style="display:none;">
+                        <p id="summaryText"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="multiChannelSection" class="multi-channel-section" style="display:none;">
+                <h3>Multi-Channel Comparison</h3>
+                <div class="channels-list" id="channelsList"></div>
+                <div class="comparison-results">
+                    <div class="result-box">
+                        <p class="result-label">Total Marketing Spend</p>
+                        <p class="result-value" id="totalSpend">$0</p>
+                    </div>
+                    <div class="result-box">
+                        <p class="result-label">Total Revenue</p>
+                        <p class="result-value" id="totalRevenue">$0</p>
+                    </div>
+                    <div class="result-box">
+                        <p class="result-label">Overall ROI</p>
+                        <p class="result-value" id="overallROI">0%</p>
+                    </div>
+                    <div class="result-box">
+                        <p class="result-label">Total Net Profit</p>
+                        <p class="result-value" id="totalNetProfit">$0</p>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="resetCalculator()">Reset All</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Guide Section -->
+    <section class="guide-section">
+        <div class="container">
+            <h2>Understanding ROI</h2>
+            <div class="guide-grid">
+                <div class="guide-card">
+                    <h4>What is ROI?</h4>
+                    <p>ROI (Return on Investment) measures the profit or loss generated on an investment relative to the amount invested. It's expressed as a percentage and helps determine the effectiveness of marketing campaigns.</p>
+                </div>
+                <div class="guide-card">
+                    <h4>ROI Formula</h4>
+                    <p><strong>ROI = ((Revenue - Cost) / Cost) × 100</strong></p>
+                    <p>A positive ROI indicates a profitable campaign, while negative ROI means your marketing spend exceeded the revenue generated.</p>
+                </div>
+                <div class="guide-card">
+                    <h4>Benchmarks</h4>
+                    <p><strong>Good ROI:</strong> 200-300% | <strong>Excellent:</strong> 400%+ | <strong>Outstanding:</strong> 1000%+</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About MarketROI</h2>
+            <p>MarketROI is designed to help marketing brands, agencies, and business owners understand the true value of their marketing investments. By providing clear, actionable metrics, we help you optimize your marketing strategy and maximize your returns.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <form class="contact-form" onsubmit="handleContactForm(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MarketROI. All rights reserved.</p>
+            <p>Helping brands measure marketing success, one calculation at a time.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
