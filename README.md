@@ -1,28 +1,29 @@
 # MarketROI
 
-A simple marketing ROI calculator for checking campaign performance.
+MarketROI is a simple marketing ROI calculator that helps users measure campaign performance and compare results.
 
-## What it does
+## Features
 
-- Calculates ROI, profit, ROAS, and conversion rate
-- Lets you compare multiple campaigns
-- Saves and restores your last session
-- Exports results as JSON or CSV
+- Calculate ROI
+- Compare multiple campaigns
+- View profit and spending metrics
+- Responsive design
+- Simple and easy-to-use interface
 
-## How to use it
+## How to Use
 
-1. Open index.html in your browser.
-2. Enter the campaign name, spend, revenue, and other details.
-3. Click Calculate ROI.
-4. Review the results and compare campaigns.
+1. Enter campaign details
+2. Click calculate
+3. View your ROI results
+
+## Built With
+
+- HTML
+- CSS
+- JavaScript
 
 ## Files
 
-- index.html - Main page
-- styles.css - Styling
-- script.js - Calculator logic
-
-## Notes
-
-- Numbers are shown with up to 2 decimal places.
-- The calculator is meant to be simple and quick to use.
+- `index.html`
+- `styles.css`
+- `script.js`
