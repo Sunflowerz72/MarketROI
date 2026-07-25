@@ -179,26 +179,6 @@ The website includes:
 - Tips for optimization
 - Best practices for marketing investment
 
-## 🔄 Updates & Future Enhancements
-
-Potential additions:
-- Data export to Excel/PDF
-- Trend analysis over time
-- Competitive benchmarking
-- Channel recommendations
-- Email report generation
-- API integration for actual marketing data
-
-## 📞 Support
-
-For questions or suggestions about the calculator:
-1. Use the contact form on the website
-2. Review the ROI guide section for common questions
-3. Check industry marketing ROI benchmarks for your specific channel
-
-## 📜 License
-
-This project is free to use and modify for personal and commercial purposes.
 
 ---
 
