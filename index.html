@@ -65,6 +65,33 @@
     <section id="calculator" class="calculator-section">
         <div class="container">
             <h2>ROI Calculator</h2>
+            <p class="section-intro">Build smarter campaigns with professional ROI insights, multi-channel charts, and session persistence for your most important marketing data.</p>
+            <div class="calculator-dashboard">
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Campaigns Tracked</div>
+                    <div class="dashboard-value" id="dashboardCount">0</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Average ROI</div>
+                    <div class="dashboard-value" id="dashboardAvgROI">0%</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Avg. ROAS</div>
+                    <div class="dashboard-value" id="dashboardAvgROAS">0x</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Avg. Profit Margin</div>
+                    <div class="dashboard-value" id="dashboardAvgMargin">0%</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Avg. Conversion Rate</div>
+                    <div class="dashboard-value" id="dashboardAvgConversionRate">0%</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-label">Top Channel</div>
+                    <div class="dashboard-value" id="dashboardTopChannel">—</div>
+                </div>
+            </div>
             <div class="calculator-wrapper">
                 <div class="calculator-form">
                     <h3>Marketing Channel Analysis</h3>
@@ -72,6 +99,16 @@
                     <div class="form-group">
                         <label for="channelName">Campaign/Channel Name</label>
                         <input type="text" id="channelName" placeholder="e.g., Social Media Campaign">
+                    </div>
+                    <div class="form-group">
+                        <label for="channelType">Campaign Type</label>
+                        <select id="channelType">
+                            <option value="Social Media">Social Media</option>
+                            <option value="Search">Search</option>
+                            <option value="Email">Email</option>
+                            <option value="Display">Display</option>
+                            <option value="Other">Other</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -85,14 +122,29 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="reach">Reach / Impressions</label>
+                        <input type="number" id="reach" placeholder="Estimated audience reach" min="0" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conversions">Conversions</label>
+                        <input type="number" id="conversions" placeholder="Number of sales or leads" min="0" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="campaignGoal">Target ROI (%)</label>
+                        <input type="number" id="campaignGoal" placeholder="Your campaign benchmark" min="0" step="1" value="200">
+                    </div>
+
+                    <div class="form-group">
                         <label for="timeframe">Timeframe (Months)</label>
                         <input type="number" id="timeframe" placeholder="Campaign duration" min="1" step="1" value="3">
                     </div>
 
-                    <button class="calculate-btn" onclick="calculateROI()">Calculate ROI</button>
+                    <button class="calculate-btn" onclick="calculateROI()" type="button">Calculate ROI</button>
                 </div>
 
-                <div class="calculator-results">
+                <div class="calculator-results" aria-live="polite">
                     <h3>Results</h3>
                     <div class="results-grid">
                         <div class="result-box">
@@ -104,8 +156,28 @@
                             <p class="result-value" id="netProfit">—</p>
                         </div>
                         <div class="result-box">
-                            <p class="result-label">Cost Per Dollar</p>
-                            <p class="result-value" id="costPerDollar">—</p>
+                            <p class="result-label">ROAS</p>
+                            <p class="result-value" id="roasValue">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">CAC</p>
+                            <p class="result-value" id="cacValue">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Conversion Rate</p>
+                            <p class="result-value" id="conversionRate">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Revenue / Conversion</p>
+                            <p class="result-value" id="revenuePerConversion">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Profit Margin</p>
+                            <p class="result-value" id="profitMargin">—</p>
+                        </div>
+                        <div class="result-box">
+                            <p class="result-label">Goal Attainment</p>
+                            <p class="result-value" id="goalAttainment">—</p>
                         </div>
                         <div class="result-box">
                             <p class="result-label">Monthly Avg. Profit</p>
@@ -115,11 +187,40 @@
                     <div id="resultsSummary" class="results-summary" style="display:none;">
                         <p id="summaryText"></p>
                     </div>
+                    <div id="performanceBadge" class="performance-badge" style="display:none;">Performance</div>
+                    <button id="exportResultsBtn" class="export-btn" onclick="exportResults()" type="button" disabled>Export JSON Report</button>
+                    <button id="exportCsvBtn" class="secondary-btn" onclick="exportCSV()" type="button" disabled>Export CSV</button>
+                    <button id="saveSessionBtn" class="secondary-btn" onclick="saveSession()" type="button">Save Session</button>
+                    <button id="loadSessionBtn" class="secondary-btn" onclick="loadLastSession()" type="button">Restore Last Session</button>
+                    <p class="session-status" id="sessionStatus">No saved session loaded.</p>
                 </div>
             </div>
+                    <div class="business-insights" id="businessInsights" style="display:none;">
+                        <h4>Business Intelligence</h4>
+                        <ul id="insightsList"></ul>
+                    </div>
 
             <div id="multiChannelSection" class="multi-channel-section" style="display:none;">
                 <h3>Multi-Channel Comparison</h3>
+                <div class="channel-filter">
+                    <label for="channelFilter">Filter by Campaign Type</label>
+                    <select id="channelFilter" onchange="setChannelFilter()">
+                        <option value="All">All Types</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Search">Search</option>
+                        <option value="Email">Email</option>
+                        <option value="Display">Display</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="sortBy">Sort by</label>
+                    <select id="sortBy" onchange="setSortOrder()">
+                        <option value="roi">ROI</option>
+                        <option value="spend">Spend</option>
+                        <option value="revenue">Revenue</option>
+                        <option value="conversions">Conversions</option>
+                        <option value="conversionRate">Conversion Rate</option>
+                    </select>
+                </div>
                 <div class="channels-list" id="channelsList"></div>
                 <div class="comparison-results">
                     <div class="result-box">
@@ -131,6 +232,18 @@
                         <p class="result-value" id="totalRevenue">$0</p>
                     </div>
                     <div class="result-box">
+                        <p class="result-label">Total Reach</p>
+                        <p class="result-value" id="totalReach">0</p>
+                    </div>
+                    <div class="result-box">
+                        <p class="result-label">Total Conversions</p>
+                        <p class="result-value" id="totalConversions">0</p>
+                    </div>
+                    <div class="result-box">
+                        <p class="result-label">Average Conversion Rate</p>
+                        <p class="result-value" id="averageConversionRate">0%</p>
+                    </div>
+                    <div class="result-box">
                         <p class="result-label">Overall ROI</p>
                         <p class="result-value" id="overallROI">0%</p>
                     </div>
@@ -139,7 +252,11 @@
                         <p class="result-value" id="totalNetProfit">$0</p>
                     </div>
                 </div>
-                <button class="reset-btn" onclick="resetCalculator()">Reset All</button>
+                <div class="chart-card">
+                    <h4>Channel ROI Chart</h4>
+                    <div class="chart-bars" id="chartBars"></div>
+                </div>
+                <button class="reset-btn" onclick="resetCalculator()" type="button">Reset All</button>
             </div>
         </div>
     </section>
@@ -178,17 +295,18 @@
     <section id="contact" class="contact-section">
         <div class="container">
             <h2>Get In Touch</h2>
-            <form class="contact-form" onsubmit="handleContactForm(event)">
+            <form class="contact-form" action="mailto:sunflowerz7252@gmail.com" method="post" enctype="text/plain" onsubmit="handleContactForm(event)">
                 <div class="form-group">
-                    <input type="text" placeholder="Your Name" required>
+                    <input type="text" name="name" placeholder="Your Name" required>
                 </div>
                 <div class="form-group">
-                    <input type="email" placeholder="Your Email" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
                 </div>
                 <div class="form-group">
-                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
                 </div>
                 <button type="submit" class="submit-btn">Send Message</button>
+                <div id="contactStatus" class="contact-status" role="status" aria-live="polite"></div>
             </form>
         </div>
     </section>
