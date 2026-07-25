@@ -3,60 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MarketROI - Marketing ROI Calculator</title>
+    <title>MarketROI</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/png" href="marketroi.png">
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="logo">MarketROI</div>
             <ul class="nav-links">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#calculator">Calculator</a></li>
-                <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Measure Your Marketing Success</h1>
-                <p>Calculate your marketing ROI and optimize your brand's performance</p>
-                <a href="#calculator" class="cta-button">Start Calculating</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container">
-            <h2>Why Calculate Your Marketing ROI?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Data-Driven Decisions</h3>
-                    <p>Make informed decisions based on actual marketing performance metrics</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💰</div>
-                    <h3>Budget Optimization</h3>
-                    <p>Allocate your marketing budget more effectively across channels</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <h3>Growth Tracking</h3>
-                    <p>Monitor and track your marketing investments over time</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎯</div>
-                    <h3>Campaign Analysis</h3>
-                    <p>Analyze individual campaign performance and ROI metrics</p>
-                </div>
+                <h1>Simple ROI Calculator</h1>
+                <p>Put in your spend and revenue and see the result.</p>
+                <a href="#calculator" class="cta-button">Calculate Now</a>
             </div>
         </div>
     </section>
@@ -65,10 +33,10 @@
     <section id="calculator" class="calculator-section">
         <div class="container">
             <h2>ROI Calculator</h2>
-            <p class="section-intro">Build smarter campaigns with professional ROI insights, multi-channel charts, and session persistence for your most important marketing data.</p>
+            <p class="section-intro">Fill in the details below and check the numbers.</p>
             <div class="calculator-dashboard">
                 <div class="dashboard-card">
-                    <div class="dashboard-label">Campaigns Tracked</div>
+                    <div class="dashboard-label">Campaigns</div>
                     <div class="dashboard-value" id="dashboardCount">0</div>
                 </div>
                 <div class="dashboard-card">
@@ -76,25 +44,25 @@
                     <div class="dashboard-value" id="dashboardAvgROI">0%</div>
                 </div>
                 <div class="dashboard-card">
-                    <div class="dashboard-label">Avg. ROAS</div>
+                    <div class="dashboard-label">ROAS</div>
                     <div class="dashboard-value" id="dashboardAvgROAS">0x</div>
                 </div>
                 <div class="dashboard-card">
-                    <div class="dashboard-label">Avg. Profit Margin</div>
+                    <div class="dashboard-label">Profit Margin</div>
                     <div class="dashboard-value" id="dashboardAvgMargin">0%</div>
                 </div>
                 <div class="dashboard-card">
-                    <div class="dashboard-label">Avg. Conversion Rate</div>
+                    <div class="dashboard-label">Conversion Rate</div>
                     <div class="dashboard-value" id="dashboardAvgConversionRate">0%</div>
                 </div>
                 <div class="dashboard-card">
-                    <div class="dashboard-label">Top Channel</div>
+                    <div class="dashboard-label">Top Campaign</div>
                     <div class="dashboard-value" id="dashboardTopChannel">—</div>
                 </div>
             </div>
             <div class="calculator-wrapper">
                 <div class="calculator-form">
-                    <h3>Marketing Channel Analysis</h3>
+                    <h3>Campaign Details</h3>
                     
                     <div class="form-group">
                         <label for="channelName">Campaign/Channel Name</label>
@@ -141,7 +109,7 @@
                         <input type="number" id="timeframe" placeholder="Campaign duration" min="1" step="1" value="3">
                     </div>
 
-                    <button class="calculate-btn" onclick="calculateROI()" type="button">Calculate ROI</button>
+                    <button class="calculate-btn" onclick="calculateROI()" type="button">Calculate</button>
                 </div>
 
                 <div class="calculator-results" aria-live="polite">
@@ -192,39 +160,16 @@
                     <button id="exportCsvBtn" class="secondary-btn" onclick="exportCSV()" type="button" disabled>Export CSV</button>
                     <button id="saveSessionBtn" class="secondary-btn" onclick="saveSession()" type="button">Save Session</button>
                     <button id="loadSessionBtn" class="secondary-btn" onclick="loadLastSession()" type="button">Restore Last Session</button>
-                    <p class="session-status" id="sessionStatus">No saved session loaded.</p>
+                    <p class="session-status" id="sessionStatus">No saved session yet.</p>
                 </div>
             </div>
-                    <div class="business-insights" id="businessInsights" style="display:none;">
-                        <h4>Business Intelligence</h4>
-                        <ul id="insightsList"></ul>
-                    </div>
 
             <div id="multiChannelSection" class="multi-channel-section" style="display:none;">
-                <h3>Multi-Channel Comparison</h3>
-                <div class="channel-filter">
-                    <label for="channelFilter">Filter by Campaign Type</label>
-                    <select id="channelFilter" onchange="setChannelFilter()">
-                        <option value="All">All Types</option>
-                        <option value="Social Media">Social Media</option>
-                        <option value="Search">Search</option>
-                        <option value="Email">Email</option>
-                        <option value="Display">Display</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <label for="sortBy">Sort by</label>
-                    <select id="sortBy" onchange="setSortOrder()">
-                        <option value="roi">ROI</option>
-                        <option value="spend">Spend</option>
-                        <option value="revenue">Revenue</option>
-                        <option value="conversions">Conversions</option>
-                        <option value="conversionRate">Conversion Rate</option>
-                    </select>
-                </div>
+                <h3>Saved Campaigns</h3>
                 <div class="channels-list" id="channelsList"></div>
                 <div class="comparison-results">
                     <div class="result-box">
-                        <p class="result-label">Total Marketing Spend</p>
+                        <p class="result-label">Total Spend</p>
                         <p class="result-value" id="totalSpend">$0</p>
                     </div>
                     <div class="result-box">
@@ -232,66 +177,19 @@
                         <p class="result-value" id="totalRevenue">$0</p>
                     </div>
                     <div class="result-box">
-                        <p class="result-label">Total Reach</p>
-                        <p class="result-value" id="totalReach">0</p>
-                    </div>
-                    <div class="result-box">
-                        <p class="result-label">Total Conversions</p>
-                        <p class="result-value" id="totalConversions">0</p>
-                    </div>
-                    <div class="result-box">
-                        <p class="result-label">Average Conversion Rate</p>
-                        <p class="result-value" id="averageConversionRate">0%</p>
+                        <p class="result-label">Total Profit</p>
+                        <p class="result-value" id="totalNetProfit">$0</p>
                     </div>
                     <div class="result-box">
                         <p class="result-label">Overall ROI</p>
                         <p class="result-value" id="overallROI">0%</p>
                     </div>
-                    <div class="result-box">
-                        <p class="result-label">Total Net Profit</p>
-                        <p class="result-value" id="totalNetProfit">$0</p>
-                    </div>
-                </div>
-                <div class="chart-card">
-                    <h4>Channel ROI Chart</h4>
-                    <div class="chart-bars" id="chartBars"></div>
                 </div>
                 <button class="reset-btn" onclick="resetCalculator()" type="button">Reset All</button>
             </div>
         </div>
     </section>
 
-    <!-- ROI Guide Section -->
-    <section class="guide-section">
-        <div class="container">
-            <h2>Understanding ROI</h2>
-            <div class="guide-grid">
-                <div class="guide-card">
-                    <h4>What is ROI?</h4>
-                    <p>ROI (Return on Investment) measures the profit or loss generated on an investment relative to the amount invested. It's expressed as a percentage and helps determine the effectiveness of marketing campaigns.</p>
-                </div>
-                <div class="guide-card">
-                    <h4>ROI Formula</h4>
-                    <p><strong>ROI = ((Revenue - Cost) / Cost) × 100</strong></p>
-                    <p>A positive ROI indicates a profitable campaign, while negative ROI means your marketing spend exceeded the revenue generated.</p>
-                </div>
-                <div class="guide-card">
-                    <h4>Benchmarks</h4>
-                    <p><strong>Good ROI:</strong> 200-300% | <strong>Excellent:</strong> 400%+ | <strong>Outstanding:</strong> 1000%+</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2>About MarketROI</h2>
-            <p>MarketROI is designed to help marketing brands, agencies, and business owners understand the true value of their marketing investments. By providing clear, actionable metrics, we help you optimize your marketing strategy and maximize your returns.</p>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
     <section id="contact" class="contact-section">
         <div class="container">
             <h2>Get In Touch</h2>
@@ -311,11 +209,10 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 MarketROI. All rights reserved.</p>
-            <p>Helping brands measure marketing success, one calculation at a time.</p>
+            <p>&copy; 2026 MarketROI</p>
+            <p>Quick ROI checks for simple campaign planning.</p>
         </div>
     </footer>
 

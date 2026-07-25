@@ -1,9 +1,5 @@
-// Storage for multiple channels
 let channelsData = [];
-let currentChannelFilter = 'All';
-let currentSortBy = 'roi';
 
-// Calculate ROI
 function calculateROI() {
     const channelName = document.getElementById('channelName').value;
     const marketingSpend = parseFloat(document.getElementById('marketingSpend').value);
@@ -67,51 +63,48 @@ function calculateROI() {
     updateComparison();
 }
 
-// Display calculation results
 function displayResults(roiPercent, netProfit, roas, cac, conversionRate, revenuePerConversion, profitMargin, monthlyProfit, revenue, conversions, goalProgress, campaignGoal) {
-    // Update result boxes
-    document.getElementById('roiPercent').textContent = roiPercent + '%';
-    document.getElementById('netProfit').textContent = '$' + formatNumber(netProfit.toFixed(2));
-    document.getElementById('roasValue').textContent = roas + 'x';
-    document.getElementById('cacValue').textContent = cac !== null ? '$' + cac : '—';
-    document.getElementById('conversionRate').textContent = conversionRate !== null ? conversionRate + '%' : '—';
-    document.getElementById('revenuePerConversion').textContent = revenuePerConversion !== null ? '$' + formatNumber(revenuePerConversion) : '—';
-    document.getElementById('profitMargin').textContent = profitMargin + '%';
-    document.getElementById('goalAttainment').textContent = goalProgress + '%';
-    document.getElementById('monthlyProfit').textContent = '$' + formatNumber(monthlyProfit);
+    document.getElementById('roiPercent').textContent = formatNumber(roiPercent, 2) + '%';
+    document.getElementById('netProfit').textContent = '$' + formatNumber(netProfit, 2);
+    document.getElementById('roasValue').textContent = formatNumber(roas, 2) + 'x';
+    document.getElementById('cacValue').textContent = cac !== null ? '$' + formatNumber(cac, 2) : '—';
+    document.getElementById('conversionRate').textContent = conversionRate !== null ? formatNumber(conversionRate, 2) + '%' : '—';
+    document.getElementById('revenuePerConversion').textContent = revenuePerConversion !== null ? '$' + formatNumber(revenuePerConversion, 2) : '—';
+    document.getElementById('profitMargin').textContent = formatNumber(profitMargin, 2) + '%';
+    document.getElementById('goalAttainment').textContent = formatNumber(goalProgress, 2) + '%';
+    document.getElementById('monthlyProfit').textContent = '$' + formatNumber(monthlyProfit, 2);
 
-    // Generate and display summary, badge, and insights
-    const summaryText = generateSummary(roiPercent, netProfit, revenue, campaignGoal);
+    // Generate and display summary and badge
+    const summaryText = generateSummary(roiPercent, netProfit, revenue, campaignGoal, conversions);
     document.getElementById('summaryText').textContent = summaryText;
     document.getElementById('resultsSummary').style.display = 'block';
     updatePerformanceBadge(roiPercent, netProfit, goalProgress);
-    updateBusinessInsights(roiPercent, netProfit, conversions, campaignGoal, roas, cac, profitMargin, goalProgress);
 
     // Animate values
     ['roiPercent', 'netProfit', 'roasValue', 'cacValue', 'profitMargin', 'monthlyProfit', 'goalAttainment', 'performanceBadge'].forEach(animateResult);
 }
 
 // Generate summary text based on ROI
-function generateSummary(roiPercent, netProfit, revenue, campaignGoal) {
+function generateSummary(roiPercent, netProfit, revenue, campaignGoal, conversions) {
     let summaryText = '';
-    const goalProgress = campaignGoal > 0 ? ((roiPercent / campaignGoal) * 100).toFixed(0) : 0;
+    const goalProgress = campaignGoal > 0 ? ((roiPercent / campaignGoal) * 100).toFixed(2) : 0;
 
     if (netProfit < 0) {
-        summaryText = `⚠️ This campaign resulted in a loss of $${formatNumber(Math.abs(netProfit).toFixed(2))}. Reevaluate the channel mix and lower acquisition costs.`;
+        summaryText = `⚠️ This campaign resulted in a loss of $${formatNumber(Math.abs(netProfit), 2)}. Reevaluate the channel mix and lower acquisition costs.`;
     } else if (roiPercent == 0) {
-        summaryText = `Your campaign broke even. You generated $${formatNumber(revenue.toFixed(2))} in revenue. Improve conversion rates to move into profitable territory.`;
+        summaryText = `Your campaign broke even. You generated $${formatNumber(revenue, 2)} in revenue. Improve conversion rates to move into profitable territory.`;
     } else if (roiPercent < 100) {
-        summaryText = `📊 Profitable but below target. Your ROI is ${roiPercent}%. Focus on better audience targeting and creative optimization.`;
+        summaryText = `This campaign is profitable but below target. Your ROI is ${formatNumber(roiPercent, 2)}%. Focus on better audience targeting and creative optimization.`;
     } else if (roiPercent < 300) {
-        summaryText = `✅ Strong campaign. ROI is ${roiPercent}%, which is healthy for most marketing channels. Keep scaling your top performers.`;
+        summaryText = `This campaign is strong. ROI is ${formatNumber(roiPercent, 2)}%, which is healthy for most marketing channels. Continue scaling the best-performing campaigns.`;
     } else if (roiPercent < 1000) {
-        summaryText = `🚀 Excellent performance. ROI is ${roiPercent}% and the campaign is highly efficient. Reinforce the winning tactics.`;
+        summaryText = `This campaign is delivering excellent returns. ROI is ${formatNumber(roiPercent, 2)}%. Reinforce the strategies that are driving this growth.`;
     } else {
-        summaryText = `⭐ Exceptional results. ROI is ${roiPercent}%. This campaign is delivering extraordinary returns.`;
+        summaryText = `This campaign is delivering exceptional returns. ROI is ${formatNumber(roiPercent, 2)}%. Keep moving with the current approach.`;
     }
 
     if (campaignGoal > 0) {
-        summaryText += ` Target progress: ${goalProgress}% of ${campaignGoal}% ROI.`;
+        summaryText += ` Target progress: ${formatNumber(goalProgress, 2)}% of ${formatNumber(campaignGoal, 2)}% ROI.`;
     }
 
     if (conversions > 0 && revenue > 0) {
@@ -122,9 +115,7 @@ function generateSummary(roiPercent, netProfit, revenue, campaignGoal) {
     return summaryText;
 }
 
-// Add channel to comparison list
 function addChannelToComparison(name, spend, revenue, reach, roi, type, conversions, conversionRate, revenuePerConversion, goal, roas, cac, profitMargin, goalAttainment) {
-    // Check if channel already exists
     const existingIndex = channelsData.findIndex(c => c.name === name);
 
     const channelData = {
@@ -155,25 +146,6 @@ function addChannelToComparison(name, spend, revenue, reach, roi, type, conversi
 }
 
 // Update comparison display
-function getFilteredChannels() {
-    if (currentChannelFilter === 'All') {
-        return [...channelsData];
-    }
-    return channelsData.filter(channel => channel.type === currentChannelFilter);
-}
-
-function setChannelFilter() {
-    const filter = document.getElementById('channelFilter').value;
-    currentChannelFilter = filter;
-    updateComparison();
-}
-
-function setSortOrder() {
-    const sortBy = document.getElementById('sortBy').value;
-    currentSortBy = sortBy;
-    updateComparison();
-}
-
 function updateComparison() {
     const channelsList = document.getElementById('channelsList');
     channelsList.innerHTML = '';
@@ -181,36 +153,28 @@ function updateComparison() {
     if (channelsData.length === 0) {
         document.getElementById('exportResultsBtn').disabled = true;
         document.getElementById('exportCsvBtn').disabled = true;
-        document.getElementById('businessInsights').style.display = 'none';
         updateDashboard();
-        renderChart();
         return;
     }
 
-    const filteredChannels = getFilteredChannels();
-    const sortedChannels = [...filteredChannels].sort((a, b) => {
-        if (currentSortBy === 'spend') return b.spend - a.spend;
-        if (currentSortBy === 'revenue') return b.revenue - a.revenue;
-        if (currentSortBy === 'conversions') return b.conversions - a.conversions;
-        if (currentSortBy === 'conversionRate') return parseFloat(b.conversionRate || 0) - parseFloat(a.conversionRate || 0);
-        return parseFloat(b.roi) - parseFloat(a.roi);
-    });
+    const sortedChannels = [...channelsData].sort((a, b) => parseFloat(b.roi) - parseFloat(a.roi));
 
     if (sortedChannels.length === 0) {
-        channelsList.innerHTML = '<div class="chart-empty">No campaigns match the selected filter.</div>';
+        channelsList.innerHTML = '<div class="chart-empty">No campaigns yet.</div>';
     } else {
-        sortedChannels.forEach((channel, index) => {
+        sortedChannels.forEach((channel) => {
             const roiColor = channel.roi >= 300 ? '#10b981' : channel.roi >= 100 ? '#3b82f6' : channel.roi >= 0 ? '#f59e0b' : '#ef4444';
 
             const channelHTML = `
                 <div class="channel-item">
                     <div class="channel-item-info">
                         <h4>${channel.name}</h4>
-                        <p>Type: ${channel.type} | Spend: $${formatNumber(channel.spend.toFixed(2))}</p>
-                        <p>Revenue: $${formatNumber(channel.revenue.toFixed(2))}</p>
+                        <p>${channel.type}</p>
+                        <p>Spend: $${formatNumber(channel.spend, 2)}</p>
+                        <p>Revenue: $${formatNumber(channel.revenue, 2)}</p>
                     </div>
                     <div>
-                        <div class="channel-roi" style="color: ${roiColor};">${channel.roi}%</div>
+                        <div class="channel-roi" style="color: ${roiColor};">${formatNumber(channel.roi, 2)}%</div>
                         <button onclick="removeChannel('${channel.name}')" style="background: none; border: none; color: #ef4444; cursor: pointer; font-weight: bold;">✕</button>
                     </div>
                 </div>
@@ -219,27 +183,18 @@ function updateComparison() {
         });
     }
 
-    // Calculate totals
-    const totalSpend = filteredChannels.reduce((sum, c) => sum + c.spend, 0);
-    const totalRevenue = filteredChannels.reduce((sum, c) => sum + c.revenue, 0);
-    const totalConversions = filteredChannels.reduce((sum, c) => sum + c.conversions, 0);
-    const totalReach = filteredChannels.reduce((sum, c) => sum + (c.reach || 0), 0);
-    const averageConversionRate = totalReach > 0 ? ((totalConversions / totalReach) * 100).toFixed(2) : 0;
+    const totalSpend = channelsData.reduce((sum, c) => sum + c.spend, 0);
+    const totalRevenue = channelsData.reduce((sum, c) => sum + c.revenue, 0);
     const totalProfit = totalRevenue - totalSpend;
     const overallROI = (totalSpend > 0) ? ((totalProfit / totalSpend) * 100).toFixed(2) : 0;
 
-    // Update comparison results
-    document.getElementById('totalSpend').textContent = '$' + formatNumber(totalSpend.toFixed(2));
-    document.getElementById('totalRevenue').textContent = '$' + formatNumber(totalRevenue.toFixed(2));
-    document.getElementById('overallROI').textContent = overallROI + '%';
-    document.getElementById('totalNetProfit').textContent = '$' + formatNumber(totalProfit.toFixed(2));
-    document.getElementById('totalConversions').textContent = totalConversions;
-    document.getElementById('totalReach').textContent = totalReach;
-    document.getElementById('averageConversionRate').textContent = averageConversionRate + '%';
+    document.getElementById('totalSpend').textContent = '$' + formatNumber(totalSpend, 2);
+    document.getElementById('totalRevenue').textContent = '$' + formatNumber(totalRevenue, 2);
+    document.getElementById('overallROI').textContent = formatNumber(overallROI, 2) + '%';
+    document.getElementById('totalNetProfit').textContent = '$' + formatNumber(totalProfit, 2);
     document.getElementById('exportResultsBtn').disabled = false;
     document.getElementById('exportCsvBtn').disabled = false;
     updateDashboard();
-    renderChart(sortedChannels);
 }
 
 // Remove channel from comparison
@@ -261,15 +216,19 @@ function updateDashboard() {
     const topChannel = count > 0 ? [...channelsData].sort((a, b) => b.roi - a.roi)[0].name : '—';
 
     document.getElementById('dashboardCount').textContent = count;
-    document.getElementById('dashboardAvgROI').textContent = `${avgROI}%`;
-    document.getElementById('dashboardAvgROAS').textContent = `${avgROAS}x`;
-    document.getElementById('dashboardAvgMargin').textContent = `${avgMargin}%`;
-    document.getElementById('dashboardAvgConversionRate').textContent = `${avgConversionRate}%`;
+    document.getElementById('dashboardAvgROI').textContent = `${formatNumber(avgROI, 2)}%`;
+    document.getElementById('dashboardAvgROAS').textContent = `${formatNumber(avgROAS, 2)}x`;
+    document.getElementById('dashboardAvgMargin').textContent = `${formatNumber(avgMargin, 2)}%`;
+    document.getElementById('dashboardAvgConversionRate').textContent = `${formatNumber(avgConversionRate, 2)}%`;
     document.getElementById('dashboardTopChannel').textContent = topChannel;
 }
 
 function renderChart(sortedChannels = channelsData) {
     const chart = document.getElementById('chartBars');
+    if (!chart) {
+        return;
+    }
+
     chart.innerHTML = '';
 
     if (sortedChannels.length === 0) {
@@ -382,8 +341,6 @@ function resetCalculator() {
     document.getElementById('goalAttainment').textContent = '—';
     document.getElementById('resultsSummary').style.display = 'none';
     document.getElementById('performanceBadge').style.display = 'none';
-    document.getElementById('businessInsights').style.display = 'none';
-    document.getElementById('insightsList').innerHTML = '';
     document.getElementById('exportResultsBtn').disabled = true;
     document.getElementById('exportCsvBtn').disabled = true;
     document.getElementById('channelType').value = 'Social Media';
@@ -399,10 +356,15 @@ function resetCalculator() {
 }
 
 // Format numbers with commas
-function formatNumber(num) {
-    return parseFloat(num).toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+function formatNumber(num, digits = 2) {
+    const parsed = typeof num === 'number' ? num : parseFloat(num);
+    if (!Number.isFinite(parsed)) {
+        return '0';
+    }
+
+    return parsed.toLocaleString('en-US', {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
     });
 }
 
@@ -524,40 +486,6 @@ function animateResult(elementId) {
 }
 
 // Export results as JSON
-function updateBusinessInsights(roiPercent, netProfit, conversions, campaignGoal, roas, cac, profitMargin, goalProgress) {
-    const insights = [];
-    const numericROI = parseFloat(roiPercent);
-    const numericCAC = cac !== null ? parseFloat(cac) : null;
-
-    if (numericROI < 0) {
-        insights.push('This campaign is in loss. Consider optimizing the funnel or reallocating spend to higher-performing channels.');
-    } else {
-        insights.push(`Revenue efficiency is strong when ROAS is ${roas}x.`);
-    }
-
-    if (numericCAC !== null) {
-        insights.push(`Customer acquisition cost is $${numericCAC}. Compare this to your customer lifetime value to validate long-term profitability.`);
-    }
-
-    if (goalProgress >= 100) {
-        insights.push(`You have met or exceeded the target ROI. This strategy is ready for scaling.`);
-    } else {
-        insights.push(`Goal progress is ${goalProgress}%. Tune targeting or creative to reach the benchmark of ${campaignGoal}% ROI.`);
-    }
-
-    if (conversions === 0) {
-        insights.push('No conversions recorded. Focus on conversion rate optimization before increasing spend.');
-    }
-
-    if (profitMargin < 20 && numericROI > 0) {
-        insights.push('Profit margin is under 20%. Explore ways to reduce costs or increase average order value.');
-    }
-
-    const insightsList = document.getElementById('insightsList');
-    insightsList.innerHTML = insights.map(item => `<li>${item}</li>`).join('');
-    document.getElementById('businessInsights').style.display = 'block';
-}
-
 function exportResults() {
     if (channelsData.length === 0) {
         alert('No data to export. Please calculate some ROI metrics first.');

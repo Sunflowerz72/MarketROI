@@ -40,12 +40,11 @@ body {
 
 /* Navigation Bar */
 .navbar {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    background: var(--dark-color);
     padding: 1rem 0;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: var(--shadow-sm);
 }
 
 .navbar .container {
@@ -81,40 +80,22 @@ body {
 
 /* Hero Section */
 .hero {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    background: var(--primary-color);
     color: white;
-    padding: 100px 0;
+    padding: 70px 0;
     text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    top: -100px;
-    right: -100px;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
 }
 
 .hero h1 {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    font-weight: 800;
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
     line-height: 1.2;
 }
 
 .hero p {
-    font-size: 1.3rem;
-    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
     opacity: 0.95;
 }
 
@@ -122,17 +103,10 @@ body {
     display: inline-block;
     background-color: white;
     color: var(--primary-color);
-    padding: 14px 40px;
-    border-radius: 50px;
+    padding: 12px 24px;
+    border-radius: 8px;
     text-decoration: none;
-    font-weight: 700;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: var(--shadow);
-}
-
-.cta-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    font-weight: 600;
 }
 
 /* Features Section */
@@ -187,7 +161,7 @@ body {
 /* Calculator Section */
 .calculator-section {
     padding: 80px 0;
-    background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+    background: #f8fafc;
 }
 
 .calculator-section h2 {
@@ -223,10 +197,9 @@ body {
 
 .dashboard-card {
     background: white;
-    padding: 1.5rem;
-    border-radius: 18px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid rgba(15, 23, 42, 0.06);
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
 }
 
 .dashboard-label {
@@ -246,11 +219,11 @@ body {
 .calculator-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    gap: 2rem;
     background: white;
-    padding: 3rem;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
 }
 
 .calculator-form h3,
@@ -292,25 +265,14 @@ body {
 
 .calculate-btn {
     width: 100%;
-    padding: 14px;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 12px;
+    background: var(--primary-color);
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: var(--shadow-sm);
-}
-
-.calculate-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-}
-
-.calculate-btn:active {
-    transform: translateY(0);
 }
 
 /* Results Section */
@@ -352,17 +314,11 @@ body {
 }
 
 .result-box {
-    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-    padding: 1.5rem;
-    border-radius: 12px;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 10px;
     text-align: center;
-    border: 2px solid var(--border-color);
-    transition: all 0.3s ease;
-}
-
-.result-box:hover {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    border: 1px solid var(--border-color);
 }
 
 .result-label {
@@ -381,15 +337,15 @@ body {
 }
 
 .results-summary {
-    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-    padding: 1.5rem;
-    border-radius: 12px;
-    border-left: 4px solid var(--success-color);
+    background: #f8fafc;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--success-color);
     margin-top: 1rem;
 }
 
 .results-summary p {
-    color: #065f46;
+    color: var(--dark-color);
     font-weight: 500;
     margin: 0;
 }
