@@ -12,12 +12,12 @@ function calculateROI() {
 
     // Validation
     if (!channelName.trim()) {
-        alert('Please enter a campaign/channel name');
+        alert('Please enter a campaign name');
         return;
     }
 
     if (isNaN(marketingSpend) || marketingSpend < 0) {
-        alert('Please enter a valid marketing spend');
+        alert('Please enter a valid spend amount');
         return;
     }
 
@@ -27,7 +27,7 @@ function calculateROI() {
     }
 
     if (isNaN(conversions) || conversions < 0) {
-        alert('Please enter a valid conversion count');
+        alert('Please enter a valid conversion number');
         return;
     }
 
@@ -90,21 +90,21 @@ function generateSummary(roiPercent, netProfit, revenue, campaignGoal, conversio
     const goalProgress = campaignGoal > 0 ? ((roiPercent / campaignGoal) * 100).toFixed(2) : 0;
 
     if (netProfit < 0) {
-        summaryText = `⚠️ This campaign resulted in a loss of $${formatNumber(Math.abs(netProfit), 2)}. Reevaluate the channel mix and lower acquisition costs.`;
+        summaryText = `⚠️ This campaign lost $${formatNumber(Math.abs(netProfit), 2)}. You may want to cut spend or change the setup.`;
     } else if (roiPercent == 0) {
-        summaryText = `Your campaign broke even. You generated $${formatNumber(revenue, 2)} in revenue. Improve conversion rates to move into profitable territory.`;
+        summaryText = `This campaign broke even. You made $${formatNumber(revenue, 2)} in revenue. Better conversions would help.`;
     } else if (roiPercent < 100) {
-        summaryText = `This campaign is profitable but below target. Your ROI is ${formatNumber(roiPercent, 2)}%. Focus on better audience targeting and creative optimization.`;
+        summaryText = `This campaign made money, but it is still below your target. Try improving the offer or the audience.`;
     } else if (roiPercent < 300) {
-        summaryText = `This campaign is strong. ROI is ${formatNumber(roiPercent, 2)}%, which is healthy for most marketing channels. Continue scaling the best-performing campaigns.`;
+        summaryText = `This one is doing well. The ROI is ${formatNumber(roiPercent, 2)}%, so it looks worth keeping.`;
     } else if (roiPercent < 1000) {
-        summaryText = `This campaign is delivering excellent returns. ROI is ${formatNumber(roiPercent, 2)}%. Reinforce the strategies that are driving this growth.`;
+        summaryText = `This campaign is doing really well. ROI is ${formatNumber(roiPercent, 2)}%. Keep pushing what is working.`;
     } else {
-        summaryText = `This campaign is delivering exceptional returns. ROI is ${formatNumber(roiPercent, 2)}%. Keep moving with the current approach.`;
+        summaryText = `This campaign is doing great. ROI is ${formatNumber(roiPercent, 2)}%. The current setup looks strong.`;
     }
 
     if (campaignGoal > 0) {
-        summaryText += ` Target progress: ${formatNumber(goalProgress, 2)}% of ${formatNumber(campaignGoal, 2)}% ROI.`;
+        summaryText += ` You are at ${formatNumber(goalProgress, 2)}% of your target ROI.`;
     }
 
     if (conversions > 0 && revenue > 0) {

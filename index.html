@@ -23,8 +23,8 @@
         <div class="container">
             <div class="hero-content">
                 <h1>Simple ROI Calculator</h1>
-                <p>Put in your spend and revenue and see the result.</p>
-                <a href="#calculator" class="cta-button">Calculate Now</a>
+                <p>Type in your spend and revenue to see the result.</p>
+                <a href="#calculator" class="cta-button">Open Calculator</a>
             </div>
         </div>
     </section>
@@ -33,7 +33,7 @@
     <section id="calculator" class="calculator-section">
         <div class="container">
             <h2>ROI Calculator</h2>
-            <p class="section-intro">Fill in the details below and check the numbers.</p>
+            <p class="section-intro">Fill in the details and check the numbers.</p>
             <div class="calculator-dashboard">
                 <div class="dashboard-card">
                     <div class="dashboard-label">Campaigns</div>
@@ -66,7 +66,7 @@
                     
                     <div class="form-group">
                         <label for="channelName">Campaign/Channel Name</label>
-                        <input type="text" id="channelName" placeholder="e.g., Social Media Campaign">
+                        <input type="text" id="channelName" placeholder="e.g., Facebook Ads">
                     </div>
                     <div class="form-group">
                         <label for="channelType">Campaign Type</label>
@@ -81,17 +81,17 @@
 
                     <div class="form-group">
                         <label for="marketingSpend">Marketing Spend ($)</label>
-                        <input type="number" id="marketingSpend" placeholder="Total spent on this campaign" min="0" step="0.01">
+                        <input type="number" id="marketingSpend" placeholder="How much you spent" min="0" step="0.01">
                     </div>
 
                     <div class="form-group">
                         <label for="revenue">Revenue Generated ($)</label>
-                        <input type="number" id="revenue" placeholder="Total revenue from this campaign" min="0" step="0.01">
+                        <input type="number" id="revenue" placeholder="Revenue from this campaign" min="0" step="0.01">
                     </div>
 
                     <div class="form-group">
                         <label for="reach">Reach / Impressions</label>
-                        <input type="number" id="reach" placeholder="Estimated audience reach" min="0" step="1">
+                        <input type="number" id="reach" placeholder="Estimated reach" min="0" step="1">
                     </div>
 
                     <div class="form-group">
@@ -101,12 +101,12 @@
 
                     <div class="form-group">
                         <label for="campaignGoal">Target ROI (%)</label>
-                        <input type="number" id="campaignGoal" placeholder="Your campaign benchmark" min="0" step="1" value="200">
+                        <input type="number" id="campaignGoal" placeholder="Your target ROI" min="0" step="1" value="200">
                     </div>
 
                     <div class="form-group">
                         <label for="timeframe">Timeframe (Months)</label>
-                        <input type="number" id="timeframe" placeholder="Campaign duration" min="1" step="1" value="3">
+                        <input type="number" id="timeframe" placeholder="How many months" min="1" step="1" value="3">
                     </div>
 
                     <button class="calculate-btn" onclick="calculateROI()" type="button">Calculate</button>
